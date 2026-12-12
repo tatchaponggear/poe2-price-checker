@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://web.poecdn.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>ตั้งค่าลูทฟิลเตอร์</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<aside id="nav">
+  <div class="brand">ลูทฟิลเตอร์<small id="leagueLine"></small></div>
+  <div class="nav-group">ตั้งค่า</div>
+  <button class="nav-item" data-page="file">ไฟล์และการอัปเดต</button>
+  <button class="nav-item" data-page="styles">สไตล์ขั้นราคา</button>
+  <button class="nav-item" data-page="other">ตัวเลือกอื่น</button>
+  <div class="nav-group">หมวดของ</div>
+  <div id="catNav"></div>
+</aside>
+
+<main id="main">
+  <!-- ไฟล์และการอัปเดต -->
+  <section class="page" id="page-file">
+    <h1>ไฟล์และการอัปเดต</h1>
+    <p class="sub">โปรแกรมสร้างไฟล์ .filter จากราคาตลาด poe2scout แล้วบันทึกลงโฟลเดอร์ฟิลเตอร์ของเกม ในเกมไปที่ Options › Game › Item Filter แล้วเลือกชื่อนี้</p>
+    <div class="card">
+      <div class="row">
+        <label><input type="checkbox" id="autoUpdate"> อัปเดตไฟล์อัตโนมัติทุก</label>
+        <label><input type="number" id="intervalMin" min="15" max="1440" step="5"> นาที</label>
+        <span class="sub" id="intervalHint"></span>
+      </div>
+      <div class="row"><label>ชื่อฟิลเตอร์ <input type="text" id="fileName"></label><span class="sub">.filter</span></div>
+      <div class="row">
+        <label>โฟลเดอร์ <input type="text" id="outputDir" class="wide" readonly></label>
+        <button id="pickDir">เลือก...</button>
+        <button id="resetDir">ใช้โฟลเดอร์ของเกม</button>
+        <button id="openDir">เปิดโฟลเดอร์</button>
+      </div>
+    </div>
+    <div class="card"><div id="status"></div></div>
+    <p class="sub">หลังไฟล์อัปเดตแล้ว เกมจะยังใช้ฟิลเตอร์เดิมจนกว่าจะเลือกฟิลเตอร์นี้ใหม่ใน Options หรือเปิดเกมใหม่</p>
+  </section>
+
+  <!-- สไตล์ขั้นราคา -->
+  <section class="page" id="page-styles">
+    <h1>สไตล์ขั้นราคา</h1>
+    <p class="sub">ของจะเข้าขั้นแรกที่ราคาถึงเกณฑ์ (จากบนลงล่าง) · เสียงคือเสียงแจ้งเตือนในเกมหมายเลข 1–16 (ดัง 0–300) · ฟอนต์ในเกม 18–45 · ภาพตัวอย่างใช้ดูสีและขนาดคร่าว ๆ</p>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <!-- ตัวเลือกอื่น -->
+  <section class="page" id="page-other">
+    <h1>ตัวเลือกอื่น</h1>
+    <div class="card">
+      <div class="row"><label><input type="checkbox" id="includeUniques"> ใส่ยูนีคด้วย</label><span class="sub">ฟิลเตอร์แยกยูนีคที่ใช้ base เดียวกันไม่ได้ จึงใช้ราคาของตัวที่แพงที่สุดใน base นั้น</span></div>
+      <div class="row"><label><input type="checkbox" id="stackUpgrade"> ของกองใหญ่ที่มูลค่ารวมถึงขั้นถัดไป ใช้สไตล์ของขั้นนั้น</label></div>
+      <div class="row"><label><input type="checkbox" id="hideNormalMagicGear"> ซ่อนอุปกรณ์สีขาว/ฟ้าทั้งหมด (อาวุธ เกราะ เครื่องประดับ)</label><span class="sub">ทดลอง</span></div>
+    </div>
+    <div class="card">
+      <div class="sub">ชื่อที่ไม่ต้องใส่ในฟิลเตอร์ บรรทัดละชื่อ · ถ้าเกมขึ้น error ว่า "No base types found matching ..." ให้วางชื่อนั้นตรงนี้</div>
+      <textarea id="exclude" spellcheck="false"></textarea>
+    </div>
+  </section>
+
+  <!-- หมวดของ -->
+  <section class="page" id="page-cat">
+    <div class="cat-head">
+      <img id="catIcon" alt="">
+      <h1 id="catTitle"></h1>
+      <span class="sub" id="catInfo"></span>
+      <span class="spacer"></span>
+      <button id="catReset">คืนค่าหมวดนี้</button>
+    </div>
+    <p class="sub">ติ๊กเพื่อแสดง/ซ่อนขั้นนั้นในหมวดนี้ · กดที่แถวเพื่อดูรายการของ และย้ายของแต่ละชิ้นไปขั้นอื่นได้</p>
+    <div id="catTiers"></div>
+  </section>
+</main>
+
+<footer>
+  <button id="reset">คืนค่าเริ่มต้นทั้งหมด</button>
+  <span class="spacer"></span>
+  <span id="saved"></span>
+  <button id="save">บันทึกการตั้งค่า</button>
+  <button id="saveRun" class="primary">บันทึกและสร้างฟิลเตอร์ตอนนี้</button>
+</footer>
+<script src="settings.js"></script>
+</body>
+</html>

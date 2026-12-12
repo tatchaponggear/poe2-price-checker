@@ -1,0 +1,14 @@
+Item Class: Body Armours
+Rarity: Rare
+Doom Shell
+Vaal Cuirass
+--------
+Quality: +20% (augmented)
+Armour: 1240 (augmented)
+--------
+Requires: Level 65, 121 Str
+--------
+Item Level: 80
+--------
++95 to maximum Life
++38% to Cold Resistance

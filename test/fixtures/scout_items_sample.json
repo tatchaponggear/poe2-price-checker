@@ -1,0 +1,65 @@
+[
+ {
+  "ItemId": 25,
+  "CategoryApiId": "accessory",
+  "Text": "Igniferis Crimson Amulet",
+  "Name": "Igniferis",
+  "Type": "Crimson Amulet",
+  "ApiId": null,
+  "CurrentPrice": 1
+ },
+ {
+  "ItemId": 24,
+  "CategoryApiId": "accessory",
+  "Text": "Idol of Uldurn Crimson Amulet",
+  "Name": "Idol of Uldurn",
+  "Type": "Crimson Amulet",
+  "ApiId": null,
+  "CurrentPrice": 1
+ },
+ {
+  "ItemId": 287,
+  "CategoryApiId": "currency",
+  "Text": "Chaos Orb",
+  "Name": null,
+  "Type": null,
+  "ApiId": "chaos",
+  "CurrentPrice": 137
+ },
+ {
+  "ItemId": 290,
+  "CategoryApiId": "currency",
+  "Text": "Exalted Orb",
+  "Name": null,
+  "Type": null,
+  "ApiId": "exalted",
+  "CurrentPrice": 1
+ },
+ {
+  "ItemId": 291,
+  "CategoryApiId": "currency",
+  "Text": "Divine Orb",
+  "Name": null,
+  "Type": null,
+  "ApiId": "divine",
+  "CurrentPrice": 352.6931495317268
+ },
+ {
+  "ItemId": 462,
+  "CategoryApiId": "waystones",
+  "Text": "Waystone (Tier 15)",
+  "Name": null,
+  "Type": null,
+  "ApiId": "waystone-15",
+  "CurrentPrice": 0
+ },
+ {
+  "ItemId": 4591,
+  "CategoryApiId": "uncutgems",
+  "Text": "Uncut Skill Gem (Level 19)",
+  "Name": null,
+  "Type": null,
+  "ApiId": "uncut-skill-gem-19",
+  "CurrentPrice": 126.5496709329493
+ }
+]

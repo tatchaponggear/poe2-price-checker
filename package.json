@@ -1,0 +1,46 @@
+{
+  "name": "poe2-price-checker",
+  "productName": "PoE2 Price Checker",
+  "version": "0.1.0",
+  "description": "Overlay เช็กราคาไอเทม Path of Exile 2 จาก poe2scout",
+  "main": "src/main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:mac": "electron-builder --mac dir"
+  },
+  "build": {
+    "appId": "local.poe2.pricechecker",
+    "productName": "PoE2 Price Checker",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "PoE2-Price-Checker-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "PoE2-Price-Checker-Portable.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "PoE2 Price Checker"
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>บอต FilterBlade — PoE2 Price Checker</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <h1>บอต FilterBlade</h1>
+  <p class="sub">บอตย้ายของในฟิลเตอร์ของคุณบน filterblade.xyz ไปขั้น S–E ตามราคา poe2scout โดยทำงานในหน้าต่างที่ซ่อนอยู่ เสร็จแล้วให้กด Export → Sync เองในหน้าต่าง FilterBlade</p>
+  <p class="statusline" id="mode"></p>
+
+  <div class="card">
+    <h2>1. เข้าสู่ระบบ</h2>
+    <p class="sub">เปิดหน้าต่าง FilterBlade แล้ว login ด้วยบัญชี PoE และโหลดฟิลเตอร์ที่ต้องการเอง โปรแกรมไม่เห็นรหัสผ่าน โปรแกรมจำการ login ไว้ในหน้าต่างนี้</p>
+    <div class="row"><button id="show">เปิดหน้าต่าง FilterBlade</button></div>
+    <div class="row"><label>ชื่อฟิลเตอร์ที่เซฟไว้ (ใน My Filters) <input type="text" id="filterName" placeholder="เช่น Gear"></label></div>
+    <div class="row"><label><input type="checkbox" id="sync"> ย้ายเสร็จแล้วเซฟและส่งเข้าบัญชี PoE (Save &amp; Upload once) ให้อัตโนมัติ</label></div>
+    <p class="sub">Sync ครั้งแรกให้กดเองในหน้าต่าง FilterBlade ก่อน บอตจะส่งทับปลายทางที่ชื่อเดียวกับฟิลเตอร์เท่านั้น ไม่สร้างใหม่เอง</p>
+  </div>
+
+  <div class="card">
+    <h2>2. หมวดที่ให้บอตจัดขั้น</h2>
+    <div class="sections" id="sections"></div>
+  </div>
+
+  <div class="card">
+    <h2>3. เกณฑ์ราคาของแต่ละขั้น</h2>
+    <p class="sub">ของเข้าขั้นแรกที่ราคาถึงเกณฑ์ (บนลงล่าง) ต่ำกว่า D ทั้งหมดไปขั้น E · ของที่ poe2scout ไม่มีราคาจะไม่ถูกย้าย</p>
+    <table class="th"><tbody id="thresholds"></tbody></table>
+  </div>
+
+  <div class="card">
+    <h2>4. ตั้งเวลา</h2>
+    <div class="row">
+      <label><input type="checkbox" id="enabled"> ให้บอตอัปเดตอัตโนมัติทุก</label>
+      <label><input type="number" id="intervalMin" min="30" max="1440" step="10"> นาที</label>
+      <span class="sub">(ขั้นต่ำ 30 นาที ทำงานเฉพาะตอนเลือกแบบบอต FilterBlade อยู่)</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="row"><h2 style="margin:0">ผลการทำงาน</h2><span id="status" class="sub"></span></div>
+    <div id="log"></div>
+  </div>
+
+  <footer>
+    <button id="save">บันทึก</button>
+    <button id="run" class="primary">บันทึกและอัปเดตตอนนี้</button>
+  </footer>
+</main>
+<script src="fb.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'">
+<title>เลือกรูปแบบฟิลเตอร์ — PoE2 Price Checker</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main>
+  <h1>จะใช้ฟิลเตอร์แบบไหน</h1>
+  <p class="sub">ทั้งสองแบบใช้ราคาจาก poe2scout ชุดเดียวกัน ในเกมใช้ฟิลเตอร์ได้ทีละตัว จึงให้อัปเดตอัตโนมัติได้ทีละแบบ (เปลี่ยนได้ตลอด การตั้งค่าของอีกแบบยังเก็บไว้)</p>
+  <p class="statusline" id="price"></p>
+  <div class="modes">
+    <section class="mode" id="mode-local">
+      <span class="tag" id="tag-local">ยังไม่ได้เลือก</span>
+      <h2>แบบที่ 1 · ฟิลเตอร์ของโปรแกรม</h2>
+      <p class="sub">โปรแกรมสร้างไฟล์ .filter เองแล้วเซฟลง Documents\My Games\Path of Exile 2</p>
+      <ul>
+        <li class="plus">อัปเดตไฟล์อัตโนมัติตามเวลา ไม่ต้องใช้เว็บหรือบัญชี</li>
+        <li class="plus">ตั้งเสียง (รวมไฟล์ .mp3 ของตัวเอง) ฟอนต์ สี ลำแสง ไอคอนได้</li>
+        <li class="plus">ครอบคลุมของทุกชนิดที่ poe2scout มีราคา</li>
+        <li class="minus">เป็นฟิลเตอร์แบบเรียบง่าย ไม่มีกฎละเอียดแบบ NeverSink</li>
+        <li class="minus">ต้องเลือกฟิลเตอร์ใหม่ในเกม หรือเปิดเกมใหม่ เพื่อโหลดไฟล์ที่อัปเดต</li>
+      </ul>
+      <p class="statusline" id="st-local"></p>
+      <div class="actions">
+        <button class="primary" data-use="local">ใช้แบบนี้</button>
+        <button data-open="local">ตั้งค่า...</button>
+      </div>
+    </section>
+    <section class="mode" id="mode-filterblade">
+      <span class="tag" id="tag-filterblade">ยังไม่ได้เลือก</span>
+      <h2>แบบที่ 2 · บอต FilterBlade</h2>
+      <p class="sub">บอตเปิด filterblade.xyz ในหน้าต่างที่ซ่อนอยู่ แล้วย้ายของไปขั้นที่ตรงกับราคา</p>
+      <ul>
+        <li class="plus">ใช้ฟิลเตอร์ NeverSink ที่คุณปรับไว้บน FilterBlade ต่อได้</li>
+        <li class="plus">ทำงานเบื้องหลัง ไม่ใช้เมาส์หรือคีย์บอร์ดของคุณ</li>
+        <li class="minus">ต้อง login FilterBlade เองในหน้าต่างของโปรแกรม แล้วกด Export → Sync เอง</li>
+        <li class="minus">ย้ายได้เฉพาะของที่มีในรายการของ FilterBlade · เสียงและสีให้ตั้งบนเว็บ</li>
+        <li class="minus">ของที่ย้ายจะไม่ได้อัปเดตราคาจาก FilterBlade อีก · เว็บมีสิทธิ์ระงับบัญชีที่ใช้บอต</li>
+      </ul>
+      <p class="statusline" id="st-filterblade"></p>
+      <div class="actions">
+        <button class="primary" data-use="filterblade">ใช้แบบนี้</button>
+        <button data-open="filterblade">ตั้งค่า...</button>
+      </div>
+    </section>
+  </div>
+  <p class="sub" style="margin-top:18px">This product isn't affiliated with or endorsed by Grinding Gear Games in any way. ไม่ได้เกี่ยวข้องกับ FilterBlade หรือ poe2scout</p>
+</main>
+<script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoE2 Price Checker — ดาวน์โหลด</title>
+<meta name="description" content="โปรแกรมเช็กราคาไอเทม Path of Exile 2 บน Windows กด Ctrl+C แล้ว Ctrl+D ราคาขึ้นข้างเมาส์ พร้อมลูทฟิลเตอร์ที่อัปเดตตามราคาตลาด poe2scout อัตโนมัติ">
+<style>
+  :root {
+    --bg: #100e0c; --panel: #1a1714; --line: #3a3226; --text: #e8e2d4; --muted: #a39a88;
+    --gold: #f2d27a; --gold-dark: #b8913f; --warn: #e6a157;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 "Segoe UI", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif; }
+  a { color: var(--gold); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 64px 0 40px; border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 70% 0%, rgba(184,145,63,0.18), transparent 60%); }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; }
+  .tag { color: var(--gold-dark); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 40px; line-height: 1.2; margin: 8px 0 16px; }
+  h1 span { color: var(--gold); }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; flex-direction: column; padding: 12px 22px; border-radius: 8px; text-decoration: none;
+    border: 1px solid var(--gold-dark); color: var(--text); background: #2a2216; }
+  .btn:hover { background: #3a2f1d; }
+  .btn.primary { background: linear-gradient(#d9b55e, #b8913f); color: #1a1408; border-color: #e8c877; }
+  .btn.primary:hover { background: linear-gradient(#e6c46e, #c49c48); }
+  .btn b { font-size: 16px; }
+  .btn small { font-size: 12px; opacity: .8; }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .shots { position: relative; min-height: 300px; }
+  .shots img { width: 100%; max-width: 380px; display: block; filter: drop-shadow(0 12px 30px rgba(0,0,0,.6)); }
+  .shots img + img { position: absolute; right: 0; bottom: -20px; width: 70%; }
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 20px; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+  .mode { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .mode h3 { margin: 0 0 4px; font-size: 19px; color: var(--gold); }
+  .mode ul { margin: 10px 0 0; padding-left: 20px; }
+  .mode li { margin: 4px 0; }
+  .mode li.minus { color: var(--muted); }
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center;
+    width: 30px; height: 30px; border-radius: 50%; background: var(--gold-dark); color: #1a1408; font-weight: 700; margin-bottom: 8px; }
+  kbd { background: #2d271e; border: 1px solid #5a4a30; border-bottom-width: 3px; border-radius: 5px; padding: 1px 7px;
+    font: 600 14px/1.4 Consolas, monospace; color: var(--gold); }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .note { background: rgba(230,161,87,0.08); border: 1px solid rgba(230,161,87,0.35); border-radius: 10px; padding: 16px 18px; }
+  .note b { color: var(--warn); }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 760px) {
+    .hero, .steps, .modes, .figs { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+    .shots img + img { position: static; width: 100%; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hero">
+    <div>
+      <div class="tag">Path of Exile 2 · Windows</div>
+      <h1>เช็กราคาไอเทม <span style="white-space:nowrap">ในเกม</span><br>ไม่ต้องสลับหน้าจอ</h1>
+      <p class="lead">ชี้ไอเทม กด <kbd>Ctrl</kbd>+<kbd>C</kbd> แล้ว <kbd>Ctrl</kbd>+<kbd>D</kbd> ราคาจะขึ้นข้างเมาส์ทันที เป็น div / ex / chaos ราคาดึงจากตลาด poe2scout และอัปเดตเองทุก 15 นาที แถมช่วยให้<b>ลูทฟิลเตอร์อัปเดตตามราคาตลาด</b>ได้เอง</p>
+      <div class="btns">
+        <a class="btn primary" id="dl-setup" href="https://github.com/tatchaponggear/poe2-price-checker/releases/latest/download/PoE2-Price-Checker-Setup.exe">
+          <b>ดาวน์โหลดตัวติดตั้ง</b><small>Windows 10/11 · 64-bit · ~116 MB</small>
+        </a>
+        <a class="btn" id="dl-portable" href="https://github.com/tatchaponggear/poe2-price-checker/releases/latest/download/PoE2-Price-Checker-Portable.exe">
+          <b>แบบ Portable</b><small>ไฟล์เดียว ไม่ต้องติดตั้ง · ~105 MB</small>
+        </a>
+      </div>
+      <div class="meta">เวอร์ชัน 0.1.0 · ฟรี · <a href="https://github.com/tatchaponggear/poe2-price-checker/releases">ดูทุกเวอร์ชัน</a></div>
+    </div>
+    <div class="shots">
+      <img src="shot-currency.png" alt="กล่องราคา Divine Orb แสดง 1 div, 353 ex">
+      <img src="shot-unique.png" alt="กล่องราคา Unique ที่ยังไม่ identify แสดงยูนีคที่เป็นไปได้">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>ใช้งานยังไง</h2>
+  <div class="steps">
+    <div class="step"><b>เปิดโปรแกรม</b><br>ไอคอนเหรียญทองจะอยู่ที่ system tray มุมขวาล่าง โปรแกรมโหลดราคาให้เอง</div>
+    <div class="step"><b>ในเกม ชี้ไอเทมแล้วกด <kbd>Ctrl</kbd>+<kbd>C</kbd></b><br>เกมจะคัดลอกข้อมูลไอเทมไว้</div>
+    <div class="step"><b>กด <kbd>Ctrl</kbd>+<kbd>D</kbd></b><br>ราคาขึ้นข้างเมาส์ ถ้าเป็นกองจะคิดราคารวมให้ กล่องปิดเองใน 9 วินาที</div>
+  </div>
+</section>
+
+<section>
+  <h2>เช็กอะไรได้บ้าง</h2>
+  <table>
+    <tr><th>ไอเทม</th><th>ผลลัพธ์</th></tr>
+    <tr><td>Currency, Essence, Rune, Soul Core, Omen, Fragment, Splinter, Idol ฯลฯ</td><td>ราคาตลาด และราคารวมทั้งกอง</td></tr>
+    <tr><td>Uncut Gem / Lineage Support Gem</td><td>ราคาตามเลเวลหรือชื่อเจ็ม</td></tr>
+    <tr><td>Waystone</td><td>ราคาตาม Tier</td></tr>
+    <tr><td>Unique</td><td>ราคาของยูนีคตัวนั้น ถ้ายังไม่ identify จะแสดงทุกตัวที่เป็นไปได้ เรียงจากแพงไปถูก</td></tr>
+    <tr><td>Rare / Magic</td><td>ไม่มีราคากลาง มีปุ่มเปิดหน้าเทรดของเว็บทางการให้ค้นต่อ</td></tr>
+  </table>
+</section>
+
+<section id="filter">
+  <h2>ลูทฟิลเตอร์ที่อัปเดตตามราคาตลาด</h2>
+  <p>ราคาเปลี่ยนทุกวัน ของที่เคยถูกอาจกลายเป็นของแพง โปรแกรมเอาราคาจาก poe2scout มาจัดขั้นของในฟิลเตอร์ให้เอง เลือกได้ 2 แบบ (ใช้อัปเดตอัตโนมัติได้ทีละแบบ สลับได้ตลอด)</p>
+  <div class="modes">
+    <div class="mode">
+      <h3>แบบที่ 1 · ฟิลเตอร์ของโปรแกรม</h3>
+      <div class="sub">สร้างไฟล์ .filter แล้วเซฟลง Documents\My Games\Path of Exile 2 ให้เอง</div>
+      <ul>
+        <li>อัปเดตไฟล์อัตโนมัติตามเวลาที่ตั้ง ไม่ต้องมีบัญชีเว็บไหน</li>
+        <li>ตั้งฟอนต์ สี กรอบ พื้นหลัง ลำแสง ไอคอนแผนที่ของแต่ละขั้นราคา</li>
+        <li>ใส่<b>เสียงแจ้งเตือนเป็นไฟล์ .mp3 ของตัวเอง</b>ได้ หรือใช้เสียงในเกม</li>
+        <li>ครอบคลุมของทุกชนิดที่มีราคา รวม Waystone ตาม Tier และ Uncut Gem ตามเลเวล</li>
+        <li class="minus">เป็นฟิลเตอร์เรียบง่ายตามราคา ไม่มีกฎละเอียดแบบ NeverSink</li>
+      </ul>
+    </div>
+    <div class="mode">
+      <h3>แบบที่ 2 · บอต FilterBlade</h3>
+      <div class="sub">สำหรับคนที่ใช้ฟิลเตอร์จาก filterblade.xyz อยู่แล้ว</div>
+      <ul>
+        <li>บอตโหลดฟิลเตอร์ที่คุณเซฟไว้ ย้ายของไปขั้น S–E ตามราคา แล้ว Sync เข้าบัญชี PoE ให้</li>
+        <li>ทำงานในหน้าต่างที่ซ่อนอยู่ ไม่ใช้เมาส์หรือคีย์บอร์ดของคุณ เล่นเกมต่อได้</li>
+        <li>login FilterBlade เองในหน้าต่างของโปรแกรม โปรแกรมไม่เห็นรหัสผ่าน</li>
+        <li class="minus">ใช้ด้วยความเสี่ยงของตัวเอง: FilterBlade ไม่ได้รองรับบอต และมีสิทธิ์ระงับบัญชี</li>
+        <li class="minus">รองรับหมวด Currency, Socketables, Map Fragments &amp; Tablets, New &amp; Undiscovered Items</li>
+      </ul>
+    </div>
+  </div>
+  <div class="figs">
+    <figure><img src="shot-modes.png" alt="หน้าต่างเลือกแบบลูทฟิลเตอร์ 2 แบบ" loading="lazy"><figcaption>เปิดครั้งแรกจะให้เลือกแบบ เปลี่ยนภายหลังได้ที่เมนู tray</figcaption></figure>
+    <figure><img src="shot-filter.png" alt="หน้าตั้งค่าสไตล์ขั้นราคา ฟอนต์ สี เสียง ลำแสง" loading="lazy"><figcaption>แบบที่ 1: ตั้งสไตล์และเสียงของแต่ละขั้นราคา</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>ก่อนติดตั้ง</h2>
+  <div class="note">
+    <b>Windows อาจขึ้นเตือน "Windows protected your PC"</b> เพราะโปรแกรมยังไม่มีใบรับรอง code signing
+    ให้กด <b>More info</b> แล้วกด <b>Run anyway</b>
+  </div>
+  <p>ตั้งเกมเป็นโหมด <b>Windowed Fullscreen (Borderless)</b> เพราะถ้าเป็น Fullscreen เต็มจอ กล่องราคาอาจไม่ขึ้นทับเกม และตั้งภาษาเกมเป็น <b>English</b></p>
+</section>
+
+<section>
+  <h2>คำถามที่พบบ่อย</h2>
+  <details>
+    <summary>ต้อง login หรือใส่รหัสบัญชี PoE ไหม?</summary>
+    <p>เช็กราคาและฟิลเตอร์แบบที่ 1 ไม่ต้อง ราคามาจากข้อมูลตลาดสาธารณะของ poe2scout ส่วนแบบที่ 2 (บอต FilterBlade) ต้อง login FilterBlade ด้วยบัญชี PoE เองในหน้าต่างของโปรแกรม เหมือนเปิดเว็บปกติ โปรแกรมไม่เห็นและไม่เก็บรหัสผ่าน</p>
+  </details>
+  <details>
+    <summary>ผิดกฎเกมหรือโดนแบนไหม?</summary>
+    <p>โปรแกรมแค่อ่านข้อความที่เกมคัดลอกลงคลิปบอร์ดตอนกด Ctrl+C โดยอ่านเฉพาะตอนคุณกด Ctrl+D ครั้งละหนึ่งครั้งตามกฎของ GGG สำหรับโปรแกรม overlay ไม่ได้แก้ไฟล์เกม ไม่อ่านหน่วยความจำ และไม่กดปุ่มแทนผู้เล่น</p>
+  </details>
+  <details>
+    <summary>ไฟล์ฟิลเตอร์อัปเดตแล้ว ทำไมในเกมยังเป็นอันเดิม?</summary>
+    <p>เกมโหลดไฟล์ .filter ตอนเลือกฟิลเตอร์หรือตอนเปิดเกม หลังไฟล์อัปเดตให้ไปที่ Options &gt; Game แล้วเลือกฟิลเตอร์อีกครั้ง ถ้าใช้แบบที่ 2 ฟิลเตอร์ที่ Sync จะมาเอง ดูวันที่ "Last Update" ในเกมเพื่อเช็กได้</p>
+  </details>
+  <details>
+    <summary>ใช้เสียงของตัวเองยังไง?</summary>
+    <p>วางไฟล์ .mp3 หรือ .wav ไว้ในโฟลเดอร์ Documents\My Games\Path of Exile 2 (ที่เดียวกับไฟล์ฟิลเตอร์) แล้วเปิดหน้าตั้งค่า &gt; สไตล์ขั้นราคา ชื่อไฟล์จะขึ้นให้เลือกในช่องเสียงของแต่ละขั้น</p>
+  </details>
+  <details>
+    <summary>บอต FilterBlade ทำอะไรกับฟิลเตอร์ของฉันบ้าง?</summary>
+    <p>แต่ละรอบ บอตจะโหลดฟิลเตอร์ที่คุณตั้งชื่อไว้ ย้ายเฉพาะของที่ราคาทำให้ขั้นเปลี่ยน แล้วกด Save &amp; Upload once ไปที่ปลายทาง Sync ชื่อเดียวกัน ถ้าไม่มีของต้องย้ายจะไม่เซฟ บอตไม่สร้างปลายทาง Sync ใหม่เอง ไม่แตะของที่ไม่มีราคา และจะรอถ้าลีกใหม่ยังไม่มีราคา ของที่ถูกย้ายแล้ว FilterBlade จะไม่อัปเดตขั้นของชิ้นนั้นเองอีก</p>
+  </details>
+  <details>
+    <summary>ลีกใหม่เพิ่งเปิด ทำไมราคายังเป็นของลีกเก่า?</summary>
+    <p>ถ้า poe2scout ยังไม่มีข้อมูลลีกใหม่ โปรแกรมจะใช้ราคาจากลีกล่าสุดที่มีข้อมูลไปก่อน พร้อมข้อความเตือนสีส้ม เมื่อเว็บเริ่มเก็บข้อมูลลีกใหม่ โปรแกรมจะสลับไปใช้เอง เลือกลีกเองก็ได้ที่เมนู tray &gt; ลีก</p>
+  </details>
+  <details>
+    <summary>เปลี่ยนปุ่มลัด Ctrl+D ได้ไหม?</summary>
+    <p>ได้ เมนู tray &gt; เปิดไฟล์ตั้งค่า แล้วแก้ค่า <code>hotkey</code> เช่น <code>Alt+D</code> หรือ <code>F5</code> จากนั้นเปิดโปรแกรมใหม่</p>
+  </details>
+  <details>
+    <summary>อยากได้ราคาไอเทม Rare ด้วย</summary>
+    <p>ลอง <a href="https://github.com/Kvan7/Exiled-Exchange-2">Exiled Exchange 2</a> โปรแกรมโอเพนซอร์สที่เช็กราคา Rare ผ่าน trade API ได้</p>
+  </details>
+</section>
+
+</main>
+
+<footer class="wrap">
+  This product isn't affiliated with or endorsed by Grinding Gear Games in any way.<br>
+  ราคาจาก <a href="https://poe2scout.com/">poe2scout.com</a> ·
+  ไม่ได้เกี่ยวข้องกับ poe2scout หรือ FilterBlade ·
+  Path of Exile เป็นเครื่องหมายการค้าของ Grinding Gear Games
+</footer>
+
+</body>
+</html>

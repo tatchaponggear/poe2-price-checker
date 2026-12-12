@@ -1,0 +1,12 @@
+Item Class: Waystones
+Rarity: Magic
+Penumbral Waystone (Tier 15) of Fury
+--------
+Waystone Tier: 15
+Item Quantity: +12% (augmented)
+--------
+Item Level: 79
+--------
+Monsters deal 20% extra Damage as Fire
+--------
+Can be used in a Map Device, allowing you to enter a Map.

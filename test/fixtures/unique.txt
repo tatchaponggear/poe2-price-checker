@@ -1,0 +1,18 @@
+Item Class: Amulets
+Rarity: Unique
+Igniferis
+Crimson Amulet
+--------
+Requires: Level 30
+--------
+Item Level: 72
+--------
++5 to Life Regeneration per second (implicit)
+--------
+{ Unique Modifier }
++12% to Fire Resistance
+Gain 1 Endurance Charge every second if you've been Hit Recently
+--------
+Corrupted
+--------
+The eternal flame burns brightest.

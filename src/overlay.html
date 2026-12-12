@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https://web.poecdn.com; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>PoE2 Price</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; background: transparent; overflow: hidden;
+    font: 13px/1.35 "Segoe UI", "Leelawadee UI", Tahoma, sans-serif; color: #e8e2d4; user-select: none; }
+  #card { margin: 2px; background: rgba(18, 16, 14, 0.94); border: 1px solid #6b5a3a; border-radius: 8px; padding: 10px 12px; }
+  .head { display: flex; align-items: baseline; gap: 8px; }
+  .title { font-weight: 600; font-size: 14px; flex: 1; }
+  .r-Unique { color: #d98c3f; } .r-Rare { color: #e8d36b; } .r-Magic { color: #8fa8ff; }
+  .r-Currency { color: #c9b98f; } .r-Gem { color: #3fb8a9; }
+  .x { cursor: pointer; color: #887; padding: 0 2px; }
+  .x:hover { color: #fff; }
+  .sub { color: #9a917f; font-size: 11px; }
+  .row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.06); }
+  .row:first-of-type { border-top: 0; }
+  .row img { width: 32px; height: 32px; object-fit: contain; }
+  .row .name { flex: 1; min-width: 0; }
+  .row .name div:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .price { font-size: 18px; font-weight: 700; color: #f2d27a; white-space: nowrap; }
+  .units { font-size: 11px; color: #a99f8a; }
+  .msg { margin: 6px 0; color: #d6cfbf; }
+  .warn { color: #e6a157; font-size: 11px; margin-top: 6px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  button { background: #3a3020; color: #f0e2bd; border: 1px solid #7a6640; border-radius: 4px; padding: 3px 8px; cursor: pointer; font: inherit; font-size: 12px; }
+  button:hover { background: #4d3f28; }
+</style>
+</head>
+<body>
+<div id="card"></div>
+<script src="overlay.js"></script>
+</body>
+</html>
