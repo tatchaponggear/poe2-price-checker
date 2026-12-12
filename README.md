@@ -3,6 +3,8 @@
 โปรแกรม Windows ขนาดเล็กสำหรับเช็กราคาไอเทม **Path of Exile 2** แสดงราคาเป็นกล่อง overlay ข้างเมาส์ โดยไม่ต้องสลับหน้าจอออกจากเกม
 ราคามาจาก [poe2scout.com](https://poe2scout.com/) ผ่าน API สาธารณะ (https://api.poe2scout.com/swagger)
 
+**ดาวน์โหลด:** https://tatchaponggear.github.io/poe2-price-checker/ หรือหน้า [Releases](https://github.com/tatchaponggear/poe2-price-checker/releases/latest)
+
 นอกจากเช็กราคา โปรแกรมยังช่วยให้**ลูทฟิลเตอร์อัปเดตตามราคาตลาด**ได้ 2 แบบ (ดู [ลูทฟิลเตอร์](#ลูทฟิลเตอร์))
 
 ## วิธีใช้
@@ -150,6 +152,7 @@ PC_DEMO_FILE=test/fixtures/divine.txt PC_DEMO_OUT=shot.png npm start
 | `src/fb/` | แบบที่ 2: ตัววางแผนย้ายของ (`plan.js`), คำสั่งบนหน้า FilterBlade (`page.js`), ตัวควบคุมบอต (`bot.js`) |
 | `src/app-ui/` | หน้าเลือกแบบฟิลเตอร์ และหน้าตั้งค่าบอต FilterBlade |
 | `test/` | unit test และตัวอย่างข้อความคลิปบอร์ด |
+| `docs/` | หน้าดาวน์โหลด (GitHub Pages: https://tatchaponggear.github.io/poe2-price-checker/) |
 
 ### ข้อจำกัด
 
